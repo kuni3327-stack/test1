@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>단어뱅크 - 영어 단어 학습 사이트</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1 class="logo">📚 단어뱅크</h1>
+            <p class="subtitle">영어 단어 학습을 위한 스마트 사전</p>
+        </header>
+
+        <!-- API 키 설정 섹션 -->
+        <section class="api-section">
+            <div class="api-container">
+                <h2>🔑 API 설정</h2>
+                <div class="api-input-group">
+                    <input type="password" id="apiKey" placeholder="Gemini API 키를 입력하세요" class="api-input">
+                    <button id="saveApiKey" class="save-btn">저장</button>
+                </div>
+                <p class="api-note">API 키는 로컬에 안전하게 저장됩니다.</p>
+            </div>
+        </section>
+
+        <!-- 단어 검색 섹션 -->
+        <section class="search-section">
+            <div class="search-container">
+                <h2>🔍 단어 검색</h2>
+                <div class="search-group">
+                    <input type="text" id="wordInput" placeholder="영어 단어를 입력하세요" class="word-input">
+                    <button id="searchBtn" class="search-btn">검색</button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </section>
+
+        <!-- 결과 표시 섹션 -->
+        <section class="results-section">
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>단어 정보를 가져오는 중...</p>
+            </div>
+            
+            <div id="wordResult" class="word-result hidden">
+                <div class="word-header">
+                    <h2 id="wordTitle" class="word-title"></h2>
+                    <span id="phonetic" class="phonetic"></span>
+                </div>
+                
+                <div class="word-content">
+                    <div class="definitions">
+                        <h3>📖 뜻</h3>
+                        <div id="definitionsList" class="definitions-list"></div>
+                    </div>
+                    
+                    <div class="english-definition">
+                        <h3>🌍 영영풀이</h3>
+                        <p id="englishDef" class="english-def-text"></p>
+                    </div>
+                    
+                    <div class="synonyms-antonyms">
+                        <div class="synonyms">
+                            <h3>🔄 유사어</h3>
+                            <div id="synonymsList" class="word-list"></div>
+                        </div>
+                        <div class="antonyms">
+                            <h3>⚡ 반의어</h3>
+                            <div id="antonymsList" class="word-list"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="examples">
+                        <h3>💬 예문</h3>
+                        <div id="examplesList" class="examples-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="error" class="error hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

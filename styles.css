@@ -1,0 +1,454 @@
+/* 기본 스타일 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: #1a202c;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 헤더 스타일 */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 0;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+/* 섹션 공통 스타일 */
+section {
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+section h2 {
+    color: #2d3748;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* API 설정 섹션 */
+.api-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.api-input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.api-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.api-input:focus {
+    outline: none;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+}
+
+.save-btn {
+    padding: 15px 25px;
+    background: linear-gradient(45deg, #a78bfa, #c084fc);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(167, 139, 250, 0.3);
+}
+
+.api-note {
+    color: #4a5568;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* 검색 섹션 */
+.search-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.word-input {
+    flex: 1;
+    padding: 18px 25px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.word-input:focus {
+    outline: none;
+    border-color: #f093fb;
+    box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.1);
+}
+
+.search-btn {
+    padding: 18px 30px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+}
+
+/* 자동완성 제안 */
+.suggestions {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.suggestion-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f8fafc;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* 로딩 스타일 */
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f4f6;
+    border-top: 4px solid #a78bfa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 단어 결과 스타일 */
+.word-result {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.word-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+    border-radius: 20px;
+    color: #000000;
+    border: 2px solid #81d4fa;
+}
+
+.word-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.phonetic {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    font-style: italic;
+    color: #1a202c;
+    font-weight: 600;
+}
+
+.word-content {
+    display: grid;
+    gap: 25px;
+}
+
+.word-content h3 {
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* 정의 스타일 */
+.definitions-list {
+    display: grid;
+    gap: 15px;
+}
+
+.definition-item {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    border-left: 4px solid #a78bfa;
+}
+
+.part-of-speech {
+    display: inline-block;
+    background: linear-gradient(45deg, #a78bfa, #c084fc);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.definition-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+/* 영영풀이 스타일 */
+.english-definition {
+    padding: 25px;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-radius: 20px;
+}
+
+.english-def-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+/* 유사어/반의어 스타일 */
+.synonyms-antonyms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.synonyms, .antonyms {
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.synonyms {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.antonyms {
+    background: linear-gradient(135deg, #ffd3a5 0%, #fd9853 100%);
+}
+
+.word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.word-tag {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.word-tag:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+}
+
+/* 예문 스타일 */
+.examples {
+    padding: 25px;
+    background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+    border-radius: 20px;
+}
+
+.examples-list {
+    display: grid;
+    gap: 20px;
+}
+
+.example-item {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    border-left: 4px solid #d299c2;
+}
+
+.example-english {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 10px;
+    color: #1a202c;
+    font-weight: 600;
+}
+
+.example-korean {
+    font-size: 1rem;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+/* 에러 스타일 */
+.error {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    border-radius: 20px;
+    color: #c53030;
+    font-weight: 500;
+}
+
+/* 유틸리티 클래스 */
+.hidden {
+    display: none !important;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .logo {
+        font-size: 2.5rem;
+    }
+    
+    .api-input-group,
+    .search-group {
+        flex-direction: column;
+    }
+    
+    .synonyms-antonyms {
+        grid-template-columns: 1fr;
+    }
+    
+    .word-title {
+        font-size: 2rem;
+    }
+    
+    section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 2rem;
+    }
+    
+    .word-title {
+        font-size: 1.8rem;
+    }
+    
+    .word-header {
+        padding: 20px;
+    }
+    
+    section {
+        padding: 15px;
+    }
+}
+
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #a78bfa, #c084fc);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #8b5cf6, #a855f7);
+}
